@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>筋トレクイズ💪</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-white flex items-center justify-center min-h-screen">
+
+<div class="w-full max-w-md p-6 bg-gray-800 rounded-2xl shadow-xl">
+  <h1 class="text-2xl font-bold mb-4 text-center">筋トレクイズ💪</h1>
+
+  <div id="quiz-container" class="space-y-4">
+    <!-- クイズカード -->
+    <div class="p-4 bg-gray-700 rounded-lg shadow">
+      <p id="question" class="text-lg font-semibold">ベンチプレスで主に鍛えられる筋肉は？</p>
+      <div class="mt-2 space-y-2">
+        <button class="option-btn w-full py-2 px-4 bg-gray-600 rounded hover:bg-gray-500" data-answer="0">大胸筋</button>
+        <button class="option-btn w-full py-2 px-4 bg-gray-600 rounded hover:bg-gray-500" data-answer="1">上腕二頭筋</button>
+        <button class="option-btn w-full py-2 px-4 bg-gray-600 rounded hover:bg-gray-500" data-answer="2">広背筋</button>
+        <button class="option-btn w-full py-2 px-4 bg-gray-600 rounded hover:bg-gray-500" data-answer="3">腹直筋</button>
+      </div>
+    </div>
+
+    <div id="result" class="text-center text-xl font-bold mt-4"></div>
+
+    <button id="next-btn" class="w-full py-2 px-4 bg-blue-600 rounded hover:bg-blue-500 hidden">次の問題</button>
+  </div>
+</div>
+
+<script>
+const quiz = [
+  {
+    question: "ベンチプレスで主に鍛えられる筋肉は？",
+    options: ["大胸筋", "上腕二頭筋", "広背筋", "腹直筋"],
+    answer: 0
+  },
+  {
+    question: "スクワットで主に鍛えられる筋肉は？",
+    options: ["大腿四頭筋", "三角筋", "上腕三頭筋", "僧帽筋"],
+    answer: 0
+  },
+  {
+    question: "デッドリフトで主に使われる筋肉は？",
+    options: ["ハムストリング", "大胸筋", "腹斜筋", "前腕筋"],
+    answer: 0
+  }
+];
+
+let current = 0;
+
+const questionEl = document.getElementById("question");
+const resultEl = document.getElementById("result");
+const nextBtn = document.getElementById("next-btn");
+const optionsBtns = document.querySelectorAll(".option-btn");
+
+function showQuestion() {
+  const q = quiz[current];
+  questionEl.textContent = q.question;
+  optionsBtns.forEach((btn, i) => {
+    btn.textContent = q.options[i];
+    btn.disabled = false;
+    btn.classList.remove("bg-green-500","bg-red-500");
+    btn.classList.add("bg-gray-600");
+  });
+  resultEl.textContent = "";
+  nextBtn.classList.add("hidden");
+}
+
+optionsBtns.forEach(btn => {
+  btn.addEventListener("click", () => {
+    const q = quiz[current];
+    const chosen = parseInt(btn.dataset.answer);
+    optionsBtns.forEach(b => b.disabled = true);
+
+    if (chosen === q.answer) {
+      btn.classList.remove("bg-gray-600");
+      btn.classList.add("bg-green-500");
+      resultEl.textContent = "正解！🔥";
+    } else {
+      btn.classList.remove("bg-gray-600");
+      btn.classList.add("bg-red-500");
+      resultEl.textContent = `不正解…正解は「${q.options[q.answer]}」`;
+    }
+    nextBtn.classList.remove("hidden");
+  });
+});
+
+nextBtn.addEventListener("click", () => {
+  current++;
+  if(current < quiz.length){
+    showQuestion();
+  } else {
+    questionEl.textContent = "クイズ終了！💪";
+    resultEl.textContent = "";
+    nextBtn.classList.add("hidden");
+    optionsBtns.forEach(b => b.style.display = "none");
+  }
+});
+
+showQuestion();
+</script>
+
+</body>
+</html>
